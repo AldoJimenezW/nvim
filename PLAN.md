@@ -50,3 +50,15 @@
       - each plugin group gets its own file nxt to it later(e.g., `ui.lua`), wich configures its plugins with `require("<plugin>").setup({ ... })`.
       - `keymaps.lua`: every keymap that uses a plugin, required last so all plugins are set up first. Group Files hold no keymaps.
 - Lua files are indented with tabs, foramatted by stylua with its defaults. 
+
+
+### 1.2 Leader And basics
+
+- Leader and local leader are **Space**.
+- Mouse is **off**. keyboad-only.
+- Clipboard is `unnamedplus`, so yank and paste go trought the system clipboard. check if this works on my setup.
+- Indent is **2 spaces**: `tabstops`, `shiftwidth`, and `softtabstop` are all **2**, with `expandtab` and `smartindent` **on**.
+  - `-` counts ans part of a word, so `foo-bar` is one word.
+    - Fits CSS classes on kebab-case names.
+
+
