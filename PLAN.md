@@ -1,0 +1,52 @@
+# Plan: Neovim from scratch
+
+## Workflow
+
+- check the @CLAUDE.md
+- New keymaps exist: `verbose map <key>`
+- Dont build test proyects or drive the UI. I check the behavior myself after `ZR`.
+
+## 0. Prerequisites 
+
+### 0.1 neovim 
+
+- Neovim 0.13 or newer 
+- the config relies on build-ins that landed on 0.12 and 0.13 versions
+- `vim.pack`,`vim.lsp.enable`,and the ui2 message UI.
+
+### 0.2 CLI Tools
+
+- `git`: `vim.pack` clones plugins with it.
+- `tree-sitter` CLI and a C compliler: `nvim-treesitter`'s main banch builds parsers locally.
+- `curl` and `tar`: parser and blink.cmp binary downloads.
+- Node.js + npm: `Mason` installs most languaje servers through npm.
+- `ripgrep` and `fd`: back the text search and the file finder.
+- `lazygit` and `git-delta`: the git UI and its diff renderer.
+
+### 0.3 Font
+
+- A Nerf Font, JetBrainsMono Nerd Font.
+- Icons appear in the tabline, statusline, completion menu, and file explorer, so a plain font show boxes
+
+### 0.4 Git 
+- the config folder is a git repository
+- `.gitignore` lists `nvim-pack-lock.json`
+
+## 1. Fundation
+
+### 1.1 Layout 
+
+- `~/.config/nvim`: the config root folder
+  -`init.lua`: enables `vim.leader` for faster startups, then requires these files directly, in order:
+  1. `.aldojimenezw.utils`, asigned to the global `aldojimenezw`
+  2. `aldojimenezw.config.options`, `.keymaps`,`.autocmds`, `.commans`, `.workarounds`
+  3. `aldojimenezw.plugins`
+- `lua/aldojimenezw/`: my config lives here
+  - `utils`: shared helpers
+    - `init.lua`: returns a table or helper modules, empty for now. Later steps add modules like `utils/editor.lua`, exposed as `editor`.
+    - `config/`: plain Neovim settings, one file per name above
+    - `plugins/`
+      - `init.lua` will install every plugin in one `vim.pack.add` call, then require each group file
+      - each plugin group gets its own file nxt to it later(e.g., `ui.lua`), wich configures its plugins with `require("<plugin>").setup({ ... })`.
+      - `keymaps.lua`: every keymap that uses a plugin, required last so all plugins are set up first. Group Files hold no keymaps.
+- Lua files are indented with tabs, foramatted by stylua with its defaults. 
