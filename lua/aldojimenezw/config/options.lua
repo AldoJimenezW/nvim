@@ -38,3 +38,19 @@ vim.g.loaded_node_provider = 0
 vim.g.loaded_perl_provider = 0
 vim.g.loaded_python3_provider = 0
 vim.g.loaded_ruby_provider = 0
+
+vim.o.ignorecase = true
+vim.o.smartcase = true
+vim.opt.path:append("**")
+vim.o.wildmode = "longest:full,full"
+vim.opt.wildignore:append({ "*/node_modules/*", "*.o", "*.obj", "*.pyc", "*.class", "*.jar" })
+
+vim.o.swapfile = false
+vim.o.writebackup = false
+vim.o.undofile = true
+vim.o.undodir = vim.fn.stdpath("cache") .. "/undodir"
+vim.fn.mkdir(vim.o.undodir, "p")
+
+vim.o.updatetime = 300
+vim.o.timeoutlen = 500
+vim.o.ttimeoutlen = 0
