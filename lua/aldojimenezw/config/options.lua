@@ -32,3 +32,9 @@ vim.o.showmatch = true
 vim.o.matchtime = 2
 vim.o.title = true
 vim.opt.fillchars:append({ diff = "╱" })
+
+-- Remote-plugin providers aren't used by this config.
+vim.g.loaded_node_provider = 0
+vim.g.loaded_perl_provider = 0
+vim.g.loaded_python3_provider = 0
+vim.g.loaded_ruby_provider = 0
