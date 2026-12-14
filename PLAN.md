@@ -146,3 +146,16 @@
   - The separators take the tab's color on a transparent background, and so does the empty area after the last tab.
 - Names longer than **2** characters are cut to **17** oplus `...` Unsaved tabs show `[+]`before the icon.
 - terminal show `[Terminal]` end empty buffers `[No Name]`, with no icon.
+
+### 2.4 Statusline
+
+- lualine, one global bar, theme `auto`.
+  - a: mode
+  - b: git branch
+  - c: project root name(only when it differes from cwd), filetype icon, pritty file path
+  - x: macro recording register, diagnostics, git diff counts
+  - y: progress
+  - z: line:column
+- the project root is found by searching upward for `.git`, `lua`, `package.json`, `Makefile`, `Cargo.toml`, `go.mod`, or `pyproject.toml`
+- Refreshes on cursor move and maro start/stop.
+  - The recording indicator replaces the hidden comand line.

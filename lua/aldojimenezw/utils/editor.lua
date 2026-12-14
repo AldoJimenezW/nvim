@@ -13,4 +13,13 @@ function M.close_hidden_buffers()
 	vim.notify(("Closed %d hidden buffer%s"):format(closed, closed == 1 and "" or "s"))
 end
 
+local root_markers = { ".git", "lua", "package.json", "Makefile", "Cargo.toml", "go.mod", "pyproject.toml" }
+
+--- Project root of a buffer: the nearest folder upward holding a root marker, else cwd.
+---@param buf? integer
+---@return string
+function M.root(buf)
+	return vim.fs.root(buf or 0, root_markers) or vim.fn.getcwd()
+end
+
 return M

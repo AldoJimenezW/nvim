@@ -1,6 +1,7 @@
 vim.pack.add({
 	"https://github.com/gbprod/nord.nvim",
 	"https://github.com/nvim-mini/mini.icons",
+	"https://github.com/nvim-lualine/lualine.nvim",
 	"https://github.com/rachartier/tiny-cmdline.nvim",
 })
 
