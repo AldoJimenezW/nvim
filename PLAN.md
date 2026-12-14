@@ -173,3 +173,19 @@
 - Words: the word under the cursor is highlighted everywhere. `]]` / `[[` jump between ocurrences.
 - Smooth scroll is **off**.
   - Scrolling should feel instant.
+
+## 3 Navigating
+
+### 3.1 Picker
+
+- snacks.nvim picker.
+
+| Keys | Action | Notes |
+| ---- | ------ | ----- |
+| `:f` | Finds files, including hidden ones | dotfiles like `.github/` and `.env.example` are part of real projects. |
+| `;r` | Live-greps, including hidden files | the yanked text stays safe while editing around it. |
+| `;;` | reopens the last picker  |  |
+| `\\` | Lists open buffers | Jumps to a window that already shows the buffer. |
+| `;e` | Lists diagnostics |  |
+| `;n` | Shows notification history |  |
+| `;h` | Lists git hunks |  |
