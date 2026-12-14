@@ -213,4 +213,20 @@
 - Ensure 38 parsers: astro, bash, c, cmake, ccpp, css, diff, fish, gitignore, go, grephql, html, http, java, javescript, typescript, jsdoc, json, lua, luadoc, luap, markdown, markdown_inline, php, printf, python, query, regex, rust, scss, sql svelte, toml, tsx, vim, vimdoc, xml, yaml.
 - A FileType autocmd starts highlighting and Treesitter indent whenever a parser exists.
 - `:TSUpdate` runs on `PackChanged` event.
-  -Parsers stay in sync with the plugin version.
+  - Parsers stay in sync with the plugin version.
+
+### 4.2 Small highlights 
+
+- todo-comments.nvim highlights `TODO`, `FIXME`, and the like, with defaults.
+- nvim-highlights-colors paints hex, rgb, hsl, ANSI, and CSS variable colors as backgrounds. Tailwind is off.
+  - Neovim's LSP document colors are turned off, so colors aren't painted twice.
+
+## 5. Code smarts
+
+### 5.1 Laguage servers
+
+- Mason + mason-tool-installer install on start, never auto-update:
+  - Servers: lua-language-server, vtsls, eslint-lsp, oxlint, tailwindcss-language-server, css-lsp, rust-analyzer, copilot-language-server
+  - Formatters: prettier, prettierd, oximt, stylua, shfmt
+- nvim-lspconfig supplies defaults. servers are turned on with `vim.lsp.enable`: eslint, oxlint, lua_ls, cssls, vtsls, tailwindcss, rust_analyzer.
+- Every server gets file-rename support (`didRename`/`willRename`)

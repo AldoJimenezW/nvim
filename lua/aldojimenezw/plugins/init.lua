@@ -22,6 +22,12 @@ vim.pack.add({
 	"https://github.com/folke/snacks.nvim",
 	"https://github.com/stevearc/oil.nvim",
 	{ src = "https://github.com/nvim-treesitter/nvim-treesitter", version = "main" },
+	"https://github.com/nvim-lua/plenary.nvim",
+	"https://github.com/folke/todo-comments.nvim",
+	"https://github.com/brenoprata10/nvim-highlight-colors",
+	"https://github.com/mason-org/mason.nvim",
+	"https://github.com/WhoIsSethDaniel/mason-tool-installer.nvim",
+	"https://github.com/neovim/nvim-lspconfig",
 	"https://github.com/rachartier/tiny-cmdline.nvim",
 })
 
@@ -30,5 +36,7 @@ require("aldojimenezw.plugins.snacks")
 require("aldojimenezw.plugins.ui")
 require("aldojimenezw.plugins.navigation")
 require("aldojimenezw.plugins.treesitter")
+require("aldojimenezw.plugins.highlights")
+require("aldojimenezw.plugins.lsp")
 
 require("aldojimenezw.plugins.keymaps")
