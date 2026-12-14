@@ -131,3 +131,8 @@
 ### 2.1 Colorscheme
 
 - Nord coloscheme, **transparent** background.
+
+### 2.2 Icons
+
+- mini.icons, also mocking nvim-web-devicons.
+  - one icon source for every plugin.
