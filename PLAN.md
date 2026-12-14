@@ -85,4 +85,8 @@
 - Snappier timing: ` updatetime` **300**, `timeoutlen` **500**, `ttimeoutlen` **0**.
   - Faster CursorHold events, anda key seqences resolve without lag.
 
+### 1.5 Slipts and folds
 
+- New splits open **below** and to the **right**.
+- Folds come from **treesitter**, with `foldlevel` **99**.
+  - Everything start unfolded, and folds can still be closed by syntax.
