@@ -97,6 +97,13 @@
   -Short messages: corner popup up to **30%** of the screen tall, gone after **5 seconds**.
   - Long output (errors, listing like `:ls`, `:verbose`, shell comands and their output, progress): a scrollable pager up to **half** the screen.
   - Search count, search pattern, completion, `:` completion list, and confirm prompts stay in the command line.
-  - Output of a commandd I type goes to the command line too, whatever it kind. It expands over the bottom of the screen until the next day, and `Enter` moves it to the pager.
+  - Output of a commandd I type goes to the command line too, whatever it kind. It expands over the bottom of the screen until the next key, and `Enter` moves it to the pager.
   - tiny-cmdline.nvim shows the `:` command line as a floating box centered left to right, **20%** from the top. It's set up in `plugins/ui.lua`.
     - With `cmdheiht` 0 the command line needs somewhere to appear, and near the top is where the eyes already are.
+
+### 1.7 Autocmds 
+
+- Yanked text flashes briefly.
+- Only the active window shows the cursorline.
+
+
