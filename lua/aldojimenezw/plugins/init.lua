@@ -1,3 +1,19 @@
+-- Build hooks. Registered before vim.pack.add so they also run on install.
+vim.api.nvim_create_autocmd("PackChanged", {
+	group = vim.api.nvim_create_augroup("aldojimenezw.pack", { clear = true }),
+	desc = "Run plugin build steps after install or update",
+	callback = function(ev)
+		local name, kind = ev.data.spec.name, ev.data.kind
+		if name == "nvim-treesitter" and (kind == "install" or kind == "update") then
+			-- Keep parsers in sync with the plugin version.
+			if not ev.data.active then
+				vim.cmd.packadd("nvim-treesitter")
+			end
+			vim.cmd("TSUpdate")
+		end
+	end,
+})
+
 vim.pack.add({
 	"https://github.com/gbprod/nord.nvim",
 	"https://github.com/nvim-mini/mini.icons",
@@ -5,6 +21,7 @@ vim.pack.add({
 	"https://github.com/b0o/incline.nvim",
 	"https://github.com/folke/snacks.nvim",
 	"https://github.com/stevearc/oil.nvim",
+	{ src = "https://github.com/nvim-treesitter/nvim-treesitter", version = "main" },
 	"https://github.com/rachartier/tiny-cmdline.nvim",
 })
 
@@ -12,5 +29,6 @@ require("aldojimenezw.plugins.colorscheme")
 require("aldojimenezw.plugins.snacks")
 require("aldojimenezw.plugins.ui")
 require("aldojimenezw.plugins.navigation")
+require("aldojimenezw.plugins.treesitter")
 
 require("aldojimenezw.plugins.keymaps")

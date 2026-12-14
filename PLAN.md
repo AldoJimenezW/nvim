@@ -203,3 +203,14 @@
 | `sf` | Opens oil as a centered float with a live preview | At most **200** columns wide, with rounded corners. |
 | `h` | Goes to the parent directory |  |
 | `q` | closes oil |  |
+
+
+## 4. Syntax
+
+### 4.1 Treesitter
+
+- nvim-treesitter, main branch.
+- Ensure 38 parsers: astro, bash, c, cmake, ccpp, css, diff, fish, gitignore, go, grephql, html, http, java, javescript, typescript, jsdoc, json, lua, luadoc, luap, markdown, markdown_inline, php, printf, python, query, regex, rust, scss, sql svelte, toml, tsx, vim, vimdoc, xml, yaml.
+- A FileType autocmd starts highlighting and Treesitter indent whenever a parser exists.
+- `:TSUpdate` runs on `PackChanged` event.
+  -Parsers stay in sync with the plugin version.
