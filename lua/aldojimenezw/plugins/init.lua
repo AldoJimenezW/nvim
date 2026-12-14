@@ -1,7 +1,9 @@
 vim.pack.add({
+	"https://github.com/gbprod/nord.nvim",
 	"https://github.com/rachartier/tiny-cmdline.nvim",
 })
 
+require("aldojimenezw.plugins.colorscheme")
 require("aldojimenezw.plugins.ui")
 
 require("aldojimenezw.plugins.keymaps")

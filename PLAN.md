@@ -125,3 +125,9 @@
 ### 1.9 Close hidden buffers
 
 - `<leader>bd` closes every hidden buffer, except unsaved ones.
+
+## 2. Look & feel
+
+### 2.1 Colorscheme
+
+- Nord coloscheme, **transparent** background.
