@@ -136,3 +136,13 @@
 
 - mini.icons, also mocking nvim-web-devicons.
   - one icon source for every plugin.
+
+### 2.3 Tabline
+
+- Custom tabline in `utils/tabline.lua`, shown only when there are **2** or more tabls.
+- Each Tab shows the active window's file name with its icon, padded with **3** spaces, between slanted separators. Both edges slant outward going down so each tab is a trapezoid, wider at the bottom, like:
+  - tab-style
+  - Active tab: bold **base02** text on **yellow**. Inactive: **base0** on **base02**, from the *nord* palette. the icon takes the tab's tet color.
+  - The separators take the tab's color on a transparent background, and so does the empty area after the last tab.
+- Names longer than **2** characters are cut to **17** oplus `...` Unsaved tabs show `[+]`before the icon.
+- terminal show `[Terminal]` end empty buffers `[No Name]`, with no icon.

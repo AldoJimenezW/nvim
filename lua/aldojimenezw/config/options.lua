@@ -90,3 +90,7 @@ require("vim._core.ui2").enable({
 		pager = { height = 0.5 },
 	},
 })
+
+-- Custom tabline (utils/tabline.lua), shown only with 2 or more tabs.
+vim.o.showtabline = 1
+vim.o.tabline = "%!v:lua.aldojimenezw.tabline.render()"
