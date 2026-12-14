@@ -87,23 +87,39 @@
 
 ### 1.5 Slipts and folds
 
-- New splits open **below** and to the **right**.
-- Folds come from **treesitter**, with `foldlevel` **99**.
-  - Everything start unfolded, and folds can still be closed by syntax.
+    - New splits open **below** and to the **right**.
+    - Folds come from **treesitter**, with `foldlevel` **99**.
+      - Everything start unfolded, and folds can still be closed by syntax.
 
 ### 1.6 Messages
 
-- Neovim experimental ui2 handles messages. Turn it on at the end of `config/options.lua`.
-  -Short messages: corner popup up to **30%** of the screen tall, gone after **5 seconds**.
-  - Long output (errors, listing like `:ls`, `:verbose`, shell comands and their output, progress): a scrollable pager up to **half** the screen.
-  - Search count, search pattern, completion, `:` completion list, and confirm prompts stay in the command line.
-  - Output of a commandd I type goes to the command line too, whatever it kind. It expands over the bottom of the screen until the next key, and `Enter` moves it to the pager.
-  - tiny-cmdline.nvim shows the `:` command line as a floating box centered left to right, **20%** from the top. It's set up in `plugins/ui.lua`.
-    - With `cmdheiht` 0 the command line needs somewhere to appear, and near the top is where the eyes already are.
+    - Neovim experimental ui2 handles messages. Turn it on at the end of `config/options.lua`.
+      -Short messages: corner popup up to **30%** of the screen tall, gone after **5 seconds**.
+      - Long output (errors, listing like `:ls`, `:verbose`, shell comands and their output, progress): a scrollable pager up to **half** the screen.
+      - Search count, search pattern, completion, `:` completion list, and confirm prompts stay in the command line.
+      - Output of a commandd I type goes to the command line too, whatever it kind. It expands over the bottom of the screen until the next key, and `Enter` moves it to the pager.
+      - tiny-cmdline.nvim shows the `:` command line as a floating box centered left to right, **20%** from the top. It's set up in `plugins/ui.lua`.
+        - With `cmdheiht` 0 the command line needs somewhere to appear, and near the top is where the eyes already are.
 
 ### 1.7 Autocmds 
 
-- Yanked text flashes briefly.
-- Only the active window shows the cursorline.
+    - Yanked text flashes briefly.
+    - Only the active window shows the cursorline.
+
+### 1.8 Core Keymaps 
+
+| Keys | Action | Notes |
+| ---- | ------ | ----- |
+| `x` | Deletex without coping | |
+| `<leader>d`,`<leader>c`,`<leader>p` | Delete,change and paste without touching the yank register | the yanked text stays safe while editing around it. |
+| `dw` | Delete the word backwards without copying  |  |
+| `+` / `-` | increment and decrement numbers |  |
+| `<C-a>` | Selects all |  |
+| `te` | opens a new tab |  |
+| `Tab` / `Shift-Tab` | cycle tabs |  |
+| `ss` / `sv` | Split  | Short, home-row window control |
+| `sh` `sj` `sk` `sl` | Move beween windows | Short, Home-row window control |
+| `<C-m>` | Jumps forward in the jump list |  | 
+| `<leader>o` / `<leader>O` | Open a line below or aboce without continuing a comment (`o<Esc>i^Da`)  |  |
 
 
