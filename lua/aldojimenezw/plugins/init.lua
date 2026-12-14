@@ -1,3 +1,7 @@
--- vim.pack.add({ ... }) goes here once plugins are added.
+vim.pack.add({
+	"https://github.com/rachartier/tiny-cmdline.nvim",
+})
+
+require("aldojimenezw.plugins.ui")
 
 require("aldojimenezw.plugins.keymaps")

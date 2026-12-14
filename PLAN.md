@@ -90,3 +90,13 @@
 - New splits open **below** and to the **right**.
 - Folds come from **treesitter**, with `foldlevel` **99**.
   - Everything start unfolded, and folds can still be closed by syntax.
+
+### 1.6 Messages
+
+- Neovim experimental ui2 handles messages. Turn it on at the end of `config/options.lua`.
+  -Short messages: corner popup up to **30%** of the screen tall, gone after **5 seconds**.
+  - Long output (errors, listing like `:ls`, `:verbose`, shell comands and their output, progress): a scrollable pager up to **half** the screen.
+  - Search count, search pattern, completion, `:` completion list, and confirm prompts stay in the command line.
+  - Output of a commandd I type goes to the command line too, whatever it kind. It expands over the bottom of the screen until the next day, and `Enter` moves it to the pager.
+  - tiny-cmdline.nvim shows the `:` command line as a floating box centered left to right, **20%** from the top. It's set up in `plugins/ui.lua`.
+    - With `cmdheiht` 0 the command line needs somewhere to appear, and near the top is where the eyes already are.
