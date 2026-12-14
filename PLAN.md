@@ -182,10 +182,24 @@
 
 | Keys | Action | Notes |
 | ---- | ------ | ----- |
-| `:f` | Finds files, including hidden ones | dotfiles like `.github/` and `.env.example` are part of real projects. |
+| `;f` | Finds files, including hidden ones | dotfiles like `.github/` and `.env.example` are part of real projects. |
 | `;r` | Live-greps, including hidden files | the yanked text stays safe while editing around it. |
 | `;;` | reopens the last picker  |  |
 | `\\` | Lists open buffers | Jumps to a window that already shows the buffer. |
 | `;e` | Lists diagnostics |  |
 | `;n` | Shows notification history |  |
 | `;h` | Lists git hunks |  |
+
+### 3.2 File explorer
+
+- oil.nvim reaplaces netrw and shows hidden files.
+  - the directory is a buffer, so renaming, moving, and deleting files is plain text editing followed by `:w`.
+- Columns: icon, permissins, size, modified time.
+- renaming a file asks the lsp to update imports and saves thoso edits automatically.
+- in the tabline (2.3), an oil tab shows its directory (`~/foo`) with no icon. Paths longer than **20** charaters are cut from the left to ... plus the last **17**.
+
+| Keys | Action | Notes |
+| ---- | ------ | ----- |
+| `sf` | Opens oil as a centered float with a live preview | At most **200** columns wide, with rounded corners. |
+| `h` | Goes to the parent directory |  |
+| `q` | closes oil |  |

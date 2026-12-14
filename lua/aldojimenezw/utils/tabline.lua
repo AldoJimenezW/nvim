@@ -42,6 +42,14 @@ local function label(tab)
 	if name == "" then
 		return modified .. "[No Name]"
 	end
+	if vim.bo[buf].filetype == "oil" then
+		-- oil:///home/me/foo/ -> ~/foo, cut from the left when long.
+		local dir = vim.fn.fnamemodify(name:gsub("^oil://", ""):gsub("(.)/$", "%1"), ":~")
+		if vim.fn.strchars(dir) > max_len then
+			dir = "..." .. vim.fn.strcharpart(dir, vim.fn.strchars(dir) - cut_len)
+		end
+		return modified .. dir
+	end
 
 	local fname = vim.fn.fnamemodify(name, ":t")
 	local icon = _G.MiniIcons and (MiniIcons.get("file", fname)) .. " " or ""
