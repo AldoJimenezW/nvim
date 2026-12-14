@@ -66,6 +66,26 @@ require("lualine").setup({
 	},
 })
 
+require("incline").setup({
+	window = {
+		placement = { horizontal = "right", vertical = "top" },
+	},
+	hide = {
+		cursorline = "focused_win",
+	},
+	render = function(props)
+		local name = vim.api.nvim_buf_get_name(props.buf)
+		local fname = name ~= "" and vim.fs.basename(name) or "[No Name]"
+		local icon, icon_hl = MiniIcons.get("file", fname)
+		return {
+			{ icon, group = icon_hl },
+			" ",
+			fname,
+			vim.bo[props.buf].modified and " [+]" or "",
+		}
+	end,
+})
+
 require("tiny-cmdline").setup({
 	position = { x = "50%", y = "20%" },
 })

@@ -159,3 +159,10 @@
 - the project root is found by searching upward for `.git`, `lua`, `package.json`, `Makefile`, `Cargo.toml`, `go.mod`, or `pyproject.toml`
 - Refreshes on cursor move and maro start/stop.
   - The recording indicator replaces the hidden comand line.
+
+### 2.5 Windows labels 
+
+- incline.nvim shows a filename tag with an icon on the top-right corner of each window, plus `[+]` when unsaved.
+  - With a singel global statusline, each split still needs to say which file it holds.
+- tha tag hides when the cursor reaches its line.
+
