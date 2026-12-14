@@ -122,4 +122,6 @@
 | `<C-m>` | Jumps forward in the jump list |  | 
 | `<leader>o` / `<leader>O` | Open a line below or aboce without continuing a comment (`o<Esc>i^Da`)  |  |
 
+### 1.9 Close hidden buffers
 
+- `<leader>bd` closes every hidden buffer, except unsaved ones.

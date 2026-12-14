@@ -29,3 +29,6 @@ map("n", "sl", "<C-w>l", { desc = "Window right" })
 
 -- Jumplist: <Tab> is taken by tabs, so <C-m> jumps forward instead.
 map("n", "<C-m>", "<C-i>", { desc = "Jump forward" })
+
+-- Buffers
+map("n", "<leader>bd", aldojimenezw.editor.close_hidden_buffers, { desc = "Close hidden buffers" })
