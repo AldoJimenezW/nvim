@@ -230,3 +230,21 @@
   - Formatters: prettier, prettierd, oximt, stylua, shfmt
 - nvim-lspconfig supplies defaults. servers are turned on with `vim.lsp.enable`: eslint, oxlint, lua_ls, cssls, vtsls, tailwindcss, rust_analyzer.
 - Every server gets file-rename support (`didRename`/`willRename`)
+
+### 5.2 Diagnostics look 
+
+- Underlined, not updated while typing, sorted by severity.
+- inline text: `message`, with the source only when there are several.
+- gutter icons come from the shared icon set.
+
+### 5.3 Per-server settings 
+
+- Per-server settings live in `after/lsp/<name>.lua`.
+  - Neovim 0.13 meres these automatically, so there's no setup boilerplace.
+- vtsls:
+  - Uses the workspace TypeScript and updates imports on file move.
+  - Server-side fuzzy matching and function-call completion.
+  - Inlay hints are short: no variable types, **30** characters max.
+- lua_l: knows the Neovim runtime, shows param-type hints, silences a few noisy checks.
+- cssls: ignores empty rules.
+- oxlint: start ith `oxlint --lsp`.

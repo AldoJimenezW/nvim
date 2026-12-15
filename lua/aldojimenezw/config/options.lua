@@ -94,3 +94,21 @@ require("vim._core.ui2").enable({
 -- Custom tabline (utils/tabline.lua), shown only with 2 or more tabs.
 vim.o.showtabline = 1
 vim.o.tabline = "%!v:lua.aldojimenezw.tabline.render()"
+
+-- Diagnostics
+local severity = vim.diagnostic.severity
+local diagnostic_icons = aldojimenezw.icons.diagnostics
+vim.diagnostic.config({
+	underline = true,
+	update_in_insert = false,
+	severity_sort = true,
+	virtual_text = { source = "if_many" },
+	signs = {
+		text = {
+			[severity.ERROR] = diagnostic_icons.ERROR,
+			[severity.WARN] = diagnostic_icons.WARN,
+			[severity.INFO] = diagnostic_icons.INFO,
+			[severity.HINT] = diagnostic_icons.HINT,
+		},
+	},
+})
