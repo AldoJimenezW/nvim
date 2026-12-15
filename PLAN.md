@@ -248,3 +248,13 @@
 - lua_l: knows the Neovim runtime, shows param-type hints, silences a few noisy checks.
 - cssls: ignores empty rules.
 - oxlint: start ith `oxlint --lsp`.
+
+### 5.4 Completion
+
+- blink.cmp version `^1`, `enter` preset: Enter accepts.
+- Every language server from 5.1 also gets blink.cmp's completion capabilities.
+- Auto-brackets after functions. Docs pop up after **200ms**.
+- menu items are colorized by Treesitter, with kind icons from the shared icon set.
+- Ghost text is **off**.
+  - Copilot already shows inine suggestions, and two ghost text would clash.
+- In the command line, the menu opens by itself for `:` comands only with nothing preselected.

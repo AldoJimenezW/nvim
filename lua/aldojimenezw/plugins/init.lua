@@ -28,6 +28,7 @@ vim.pack.add({
 	"https://github.com/mason-org/mason.nvim",
 	"https://github.com/WhoIsSethDaniel/mason-tool-installer.nvim",
 	"https://github.com/neovim/nvim-lspconfig",
+	{ src = "https://github.com/saghen/blink.cmp", version = vim.version.range("^1") },
 	"https://github.com/rachartier/tiny-cmdline.nvim",
 })
 
@@ -37,6 +38,7 @@ require("aldojimenezw.plugins.ui")
 require("aldojimenezw.plugins.navigation")
 require("aldojimenezw.plugins.treesitter")
 require("aldojimenezw.plugins.highlights")
+require("aldojimenezw.plugins.completion")
 require("aldojimenezw.plugins.lsp")
 
 require("aldojimenezw.plugins.keymaps")

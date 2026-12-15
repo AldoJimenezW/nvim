@@ -22,16 +22,16 @@ require("mason-tool-installer").setup({
 	auto_update = false,
 })
 
--- Every server gets file-rename support (used by oil.nvim).
+-- Every server gets blink.cmp's completion capabilities and file-rename support (used by oil.nvim).
 vim.lsp.config("*", {
-	capabilities = {
+	capabilities = require("blink.cmp").get_lsp_capabilities({
 		workspace = {
 			fileOperations = {
 				didRename = true,
 				willRename = true,
 			},
 		},
-	},
+	}),
 })
 
 vim.lsp.enable({
