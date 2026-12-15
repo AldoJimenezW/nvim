@@ -290,3 +290,17 @@
 | `<leader>cl`            | Shows LSP info                                                                     |
 
 - notes for `gI` keybind: Skips the `.d.ts` to reach the real code.
+
+## 6. Git
+
+### 6.1 Signs and blame
+
+- gitsigns.nvim with defaults.
+
+| Keys         | Action                                                                   |
+| ------------ | ------------------------------------------------------------------------ |
+| `<leader>gb` | Blames the line                                                          |
+| `<leader>gB` | Blames the buffer                                                        |
+| `<leader>go` | Opens the file as of the commit that last touched the line, in a new tab |
+| `<leader>gs` | Stages the buffer, or unstages it if nothing is left to stage            |
+| `<leader>gh` | Stages or unstages the hunk                                              |

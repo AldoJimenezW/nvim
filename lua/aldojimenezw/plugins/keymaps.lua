@@ -120,3 +120,52 @@ vim.api.nvim_create_autocmd("LspAttach", {
 map({ "n", "x" }, "<leader>f", function()
 	require("conform").format({ lsp_format = "fallback" })
 end, { desc = "Format" })
+
+-- Git
+
+--- Open the file as of the commit that last touched the cursor line, in a new tab.
+local function open_line_commit()
+	local file = vim.api.nvim_buf_get_name(0)
+	local lnum = vim.api.nvim_win_get_cursor(0)[1]
+	local out = vim.system(
+		{ "git", "blame", "--porcelain", "-L", lnum .. "," .. lnum, "--", vim.fs.basename(file) },
+		{ cwd = vim.fs.dirname(file), text = true }
+	):wait()
+	if out.code ~= 0 then
+		return vim.notify(vim.trim(out.stderr), vim.log.levels.ERROR)
+	end
+	local sha, orig_lnum = out.stdout:match("^(%x+) (%d+)")
+	if not sha or sha:match("^0+$") then
+		return vim.notify("Line is not committed yet", vim.log.levels.WARN)
+	end
+	-- Path at that commit, relative to the repo root (handles renames).
+	local path = out.stdout:match("\nfilename ([^\n]+)")
+	require("gitsigns").show(sha .. ":" .. path, { open = "tabnew" }, function(err)
+		if err then
+			return vim.notify(err, vim.log.levels.ERROR)
+		end
+		vim.schedule(function()
+			pcall(vim.api.nvim_win_set_cursor, 0, { tonumber(orig_lnum), 0 })
+		end)
+	end)
+end
+
+map("n", "<leader>gb", function()
+	require("gitsigns").blame_line({ full = true })
+end, { desc = "Blame line" })
+map("n", "<leader>gB", function()
+	require("gitsigns").blame()
+end, { desc = "Blame buffer" })
+map("n", "<leader>go", open_line_commit, { desc = "Open file at line's last commit" })
+map("n", "<leader>gs", function()
+	local gs = require("gitsigns")
+	-- Hunks are unstaged changes; with none left, unstage the buffer instead.
+	if #(gs.get_hunks() or {}) > 0 then
+		gs.stage_buffer()
+	else
+		gs.reset_buffer_index()
+	end
+end, { desc = "Stage / unstage buffer" })
+map("n", "<leader>gh", function()
+	require("gitsigns").stage_hunk()
+end, { desc = "Stage / unstage hunk" })
