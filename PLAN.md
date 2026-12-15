@@ -6,11 +6,11 @@
 - New keymaps exist: `verbose map <key>`
 - Dont build test proyects or drive the UI. I check the behavior myself after `ZR`.
 
-## 0. Prerequisites 
+## 0. Prerequisites
 
-### 0.1 neovim 
+### 0.1 neovim
 
-- Neovim 0.13 or newer 
+- Neovim 0.13 or newer
 - the config relies on build-ins that landed on 0.12 and 0.13 versions
 - `vim.pack`,`vim.lsp.enable`,and the ui2 message UI.
 
@@ -28,16 +28,17 @@
 - A Nerf Font, JetBrainsMono Nerd Font.
 - Icons appear in the tabline, statusline, completion menu, and file explorer, so a plain font show boxes
 
-### 0.4 Git 
+### 0.4 Git
+
 - the config folder is a git repository
 - `.gitignore` lists `nvim-pack-lock.json`
 
 ## 1. Fundation
 
-### 1.1 Layout 
+### 1.1 Layout
 
 - `~/.config/nvim`: the config root folder
-  -`init.lua`: enables `vim.leader` for faster startups, then requires these files directly, in order:
+  \-`init.lua`: enables `vim.leader` for faster startups, then requires these files directly, in order:
   1. `.aldojimenezw.utils`, asigned to the global `aldojimenezw`
   2. `aldojimenezw.config.options`, `.keymaps`,`.autocmds`, `.commans`, `.workarounds`
   3. `aldojimenezw.plugins`
@@ -49,8 +50,7 @@
       - `init.lua` will install every plugin in one `vim.pack.add` call, then require each group file
       - each plugin group gets its own file nxt to it later(e.g., `ui.lua`), wich configures its plugins with `require("<plugin>").setup({ ... })`.
       - `keymaps.lua`: every keymap that uses a plugin, required last so all plugins are set up first. Group Files hold no keymaps.
-- Lua files are indented with tabs, foramatted by stylua with its defaults. 
-
+- Lua files are indented with tabs, foramatted by stylua with its defaults.
 
 ### 1.2 Leader And basics
 
@@ -70,10 +70,10 @@
   - `cmdheight` **0** and one global statusline (`lasstsatus` **3**).
     - Maximizes vertical space.
   - **Rounded** borders on every float (`winboerder`).
-  -Pop menu: at most **10** rows, slightly see-through (`pumheight` **10**, `pumblend` **10**).
+    -Pop menu: at most **10** rows, slightly see-through (`pumheight` **10**, `pumblend` **10**).
   - Matching breakets flash briefly (`showmatch` **on**, `matchtime` **2**).
-  -`tittle` **on**, so the terminal tab shows the file name.
-  -Diagonal `/` fill in empty diff areas.
+    \-`tittle` **on**, so the terminal tab shows the file name.
+    -Diagonal `/` fill in empty diff areas.
 
 ### 1.4 Search, files, undo
 
@@ -101,26 +101,26 @@
       - tiny-cmdline.nvim shows the `:` command line as a floating box centered left to right, **20%** from the top. It's set up in `plugins/ui.lua`.
         - With `cmdheiht` 0 the command line needs somewhere to appear, and near the top is where the eyes already are.
 
-### 1.7 Autocmds 
+### 1.7 Autocmds
 
     - Yanked text flashes briefly.
     - Only the active window shows the cursorline.
 
-### 1.8 Core Keymaps 
+### 1.8 Core Keymaps
 
-| Keys | Action | Notes |
-| ---- | ------ | ----- |
-| `x` | Deletex without coping | |
-| `<leader>d`,`<leader>c`,`<leader>p` | Delete,change and paste without touching the yank register | the yanked text stays safe while editing around it. |
-| `dw` | Delete the word backwards without copying  |  |
-| `+` / `-` | increment and decrement numbers |  |
-| `<C-a>` | Selects all |  |
-| `te` | opens a new tab |  |
-| `Tab` / `Shift-Tab` | cycle tabs |  |
-| `ss` / `sv` | Split  | Short, home-row window control |
-| `sh` `sj` `sk` `sl` | Move beween windows | Short, Home-row window control |
-| `<C-m>` | Jumps forward in the jump list |  | 
-| `<leader>o` / `<leader>O` | Open a line below or aboce without continuing a comment (`o<Esc>i^Da`)  |  |
+| Keys                                | Action                                                                 | Notes                                               |
+| ----------------------------------- | ---------------------------------------------------------------------- | --------------------------------------------------- |
+| `x`                                 | Deletex without coping                                                 |                                                     |
+| `<leader>d`,`<leader>c`,`<leader>p` | Delete,change and paste without touching the yank register             | the yanked text stays safe while editing around it. |
+| `dw`                                | Delete the word backwards without copying                              |                                                     |
+| `+` / `-`                           | increment and decrement numbers                                        |                                                     |
+| `<C-a>`                             | Selects all                                                            |                                                     |
+| `te`                                | opens a new tab                                                        |                                                     |
+| `Tab` / `Shift-Tab`                 | cycle tabs                                                             |                                                     |
+| `ss` / `sv`                         | Split                                                                  | Short, home-row window control                      |
+| `sh` `sj` `sk` `sl`                 | Move beween windows                                                    | Short, Home-row window control                      |
+| `<C-m>`                             | Jumps forward in the jump list                                         |                                                     |
+| `<leader>o` / `<leader>O`           | Open a line below or aboce without continuing a comment (`o<Esc>i^Da`) |                                                     |
 
 ### 1.9 Close hidden buffers
 
@@ -142,7 +142,7 @@
 - Custom tabline in `utils/tabline.lua`, shown only when there are **2** or more tabls.
 - Each Tab shows the active window's file name with its icon, padded with **3** spaces, between slanted separators. Both edges slant outward going down so each tab is a trapezoid, wider at the bottom, like:
   - tab-style
-  - Active tab: bold **base02** text on **yellow**. Inactive: **base0** on **base02**, from the *nord* palette. the icon takes the tab's tet color.
+  - Active tab: bold **base02** text on **yellow**. Inactive: **base0** on **base02**, from the _nord_ palette. the icon takes the tab's tet color.
   - The separators take the tab's color on a transparent background, and so does the empty area after the last tab.
 - Names longer than **2** characters are cut to **17** oplus `...` Unsaved tabs show `[+]`before the icon.
 - terminal show `[Terminal]` end empty buffers `[No Name]`, with no icon.
@@ -160,7 +160,7 @@
 - Refreshes on cursor move and maro start/stop.
   - The recording indicator replaces the hidden comand line.
 
-### 2.5 Windows labels 
+### 2.5 Windows labels
 
 - incline.nvim shows a filename tag with an icon on the top-right corner of each window, plus `[+]` when unsaved.
   - With a singel global statusline, each split still needs to say which file it holds.
@@ -180,15 +180,15 @@
 
 - snacks.nvim picker.
 
-| Keys | Action | Notes |
-| ---- | ------ | ----- |
+| Keys | Action                             | Notes                                                                  |
+| ---- | ---------------------------------- | ---------------------------------------------------------------------- |
 | `;f` | Finds files, including hidden ones | dotfiles like `.github/` and `.env.example` are part of real projects. |
-| `;r` | Live-greps, including hidden files | the yanked text stays safe while editing around it. |
-| `;;` | reopens the last picker  |  |
-| `\\` | Lists open buffers | Jumps to a window that already shows the buffer. |
-| `;e` | Lists diagnostics |  |
-| `;n` | Shows notification history |  |
-| `;h` | Lists git hunks |  |
+| `;r` | Live-greps, including hidden files | the yanked text stays safe while editing around it.                    |
+| `;;` | reopens the last picker            |                                                                        |
+| `\\` | Lists open buffers                 | Jumps to a window that already shows the buffer.                       |
+| `;e` | Lists diagnostics                  |                                                                        |
+| `;n` | Shows notification history         |                                                                        |
+| `;h` | Lists git hunks                    |                                                                        |
 
 ### 3.2 File explorer
 
@@ -198,12 +198,11 @@
 - renaming a file asks the lsp to update imports and saves thoso edits automatically.
 - in the tabline (2.3), an oil tab shows its directory (`~/foo`) with no icon. Paths longer than **20** charaters are cut from the left to ... plus the last **17**.
 
-| Keys | Action | Notes |
-| ---- | ------ | ----- |
+| Keys | Action                                            | Notes                                               |
+| ---- | ------------------------------------------------- | --------------------------------------------------- |
 | `sf` | Opens oil as a centered float with a live preview | At most **200** columns wide, with rounded corners. |
-| `h` | Goes to the parent directory |  |
-| `q` | closes oil |  |
-
+| `h`  | Goes to the parent directory                      |                                                     |
+| `q`  | closes oil                                        |                                                     |
 
 ## 4. Syntax
 
@@ -215,7 +214,7 @@
 - `:TSUpdate` runs on `PackChanged` event.
   - Parsers stay in sync with the plugin version.
 
-### 4.2 Small highlights 
+### 4.2 Small highlights
 
 - todo-comments.nvim highlights `TODO`, `FIXME`, and the like, with defaults.
 - nvim-highlights-colors paints hex, rgb, hsl, ANSI, and CSS variable colors as backgrounds. Tailwind is off.
@@ -231,13 +230,13 @@
 - nvim-lspconfig supplies defaults. servers are turned on with `vim.lsp.enable`: eslint, oxlint, lua_ls, cssls, vtsls, tailwindcss, rust_analyzer.
 - Every server gets file-rename support (`didRename`/`willRename`)
 
-### 5.2 Diagnostics look 
+### 5.2 Diagnostics look
 
 - Underlined, not updated while typing, sorted by severity.
 - inline text: `message`, with the source only when there are several.
 - gutter icons come from the shared icon set.
 
-### 5.3 Per-server settings 
+### 5.3 Per-server settings
 
 - Per-server settings live in `after/lsp/<name>.lua`.
   - Neovim 0.13 meres these automatically, so there's no setup boilerplace.
@@ -259,14 +258,35 @@
   - Copilot already shows inine suggestions, and two ghost text would clash.
 - In the command line, the menu opens by itself for `:` comands only with nothing preselected.
 
-### 5.5 Pairs 
+### 5.5 Pairs
 
 - mini.pairs with defaults, in insert and command mode.
 
-### 5.6 Formatting 
+### 5.6 Formatting
 
 - conform.vim formats on save with a **1000ms** timeout, falling back to the LSP.
 - Web files (js, ts, jsx, tsx, json, css, scss, less, html, markdown, mdx, yaml): oxfmt, then prettierd, then prettier, using the first avaliable.
   - oxfmt runs only when the project has an oxfmt config, like `.oxfmtrc.json` or a Vite+ `vite.config.ts`, so projects using prittier keep their own formatter.
 - lua: stylua. sh: shfmt. fish: fish_indent.
 - `:ToggleFormatter` turns format-on-save off or back on for the current buffer, with a notification. the command lives in `config/commands.lua`
+
+### 5.7 LSP keymaps
+
+| Keys                    | Action                                                                             |
+| ----------------------- | ---------------------------------------------------------------------------------- |
+| `gd`                    | Goes to the definition                                                             |
+| `gD`                    | Goes to the declaration                                                            |
+| `gy`                    | Goes to the type definition                                                        |
+| `gr`                    | Lists references                                                                   |
+| `gI`                    | Goes to the source definition in TypeScript, the implementation in other languages |
+| `;c`                    | Lists incoming calls                                                               |
+| `K`                     | Shows hover docs                                                                   |
+| `gK` / `<C-k>` (insert) | Show signature help                                                                |
+| `<C-j>`                 | Jumps to the next diagnostic with a float                                          |
+| `<leader>ca`            | Shows code actions                                                                 |
+| `<leader>cr`            | Renames the symbol                                                                 |
+| `<leader>cR`            | Renames the file with import updates                                               |
+| `<leader>f`             | Format                                                                             |
+| `<leader>cl`            | Shows LSP info                                                                     |
+
+- notes for `gI` keybind: Skips the `.d.ts` to reach the real code.

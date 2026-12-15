@@ -45,3 +45,78 @@ vim.api.nvim_create_autocmd("FileType", {
 		map("n", "q", oil.close, { buffer = args.buf, desc = "Close oil" })
 	end,
 })
+
+-- LSP
+
+--- TypeScript: skip the .d.ts and go to the real source. Other languages: implementation.
+local function goto_source_definition()
+	local client = vim.lsp.get_clients({ bufnr = 0, name = "vtsls" })[1]
+	if not client then
+		return Snacks.picker.lsp_implementations()
+	end
+	local params = vim.lsp.util.make_position_params(0, client.offset_encoding)
+	client:exec_cmd({
+		title = "Go to source definition",
+		command = "typescript.goToSourceDefinition",
+		arguments = { params.textDocument.uri, params.position },
+	}, { bufnr = 0 }, function(err, result)
+		if err then
+			return vim.notify(err.message, vim.log.levels.ERROR)
+		end
+		if not result or vim.tbl_isempty(result) then
+			return vim.notify("No source definition found", vim.log.levels.WARN)
+		end
+		if #result == 1 then
+			return vim.lsp.util.show_document(result[1], client.offset_encoding, { focus = true })
+		end
+		vim.fn.setqflist({}, " ", {
+			title = "Source definitions",
+			items = vim.lsp.util.locations_to_items(result, client.offset_encoding),
+		})
+		Snacks.picker.qflist()
+	end)
+end
+
+vim.api.nvim_create_autocmd("LspAttach", {
+	group = vim.api.nvim_create_augroup("aldojimenezw.keymaps.lsp", { clear = true }),
+	desc = "LSP keymaps",
+	callback = function(args)
+		local function bmap(mode, lhs, rhs, desc)
+			-- nowait: buffer-local maps win over Neovim's default gr* maps without a delay.
+			map(mode, lhs, rhs, { buffer = args.buf, desc = desc, nowait = true })
+		end
+		bmap("n", "gd", function()
+			Snacks.picker.lsp_definitions()
+		end, "Go to definition")
+		bmap("n", "gD", function()
+			Snacks.picker.lsp_declarations()
+		end, "Go to declaration")
+		bmap("n", "gy", function()
+			Snacks.picker.lsp_type_definitions()
+		end, "Go to type definition")
+		bmap("n", "gr", function()
+			Snacks.picker.lsp_references()
+		end, "References")
+		bmap("n", "gI", goto_source_definition, "Go to source definition / implementation")
+		bmap("n", ";c", function()
+			Snacks.picker.lsp_incoming_calls()
+		end, "Incoming calls")
+		bmap("n", "K", vim.lsp.buf.hover, "Hover docs")
+		bmap("n", "gK", vim.lsp.buf.signature_help, "Signature help")
+		bmap("i", "<C-k>", vim.lsp.buf.signature_help, "Signature help")
+		bmap("n", "<C-j>", function()
+			vim.diagnostic.jump({ count = 1, float = true })
+		end, "Next diagnostic")
+		bmap({ "n", "x" }, "<leader>ca", vim.lsp.buf.code_action, "Code actions")
+		bmap("n", "<leader>cr", vim.lsp.buf.rename, "Rename symbol")
+		bmap("n", "<leader>cR", function()
+			Snacks.rename.rename_file()
+		end, "Rename file")
+		bmap("n", "<leader>cl", "<cmd>checkhealth vim.lsp<CR>", "LSP info")
+	end,
+})
+
+-- Formatting works without a language server, so it's global.
+map({ "n", "x" }, "<leader>f", function()
+	require("conform").format({ lsp_format = "fallback" })
+end, { desc = "Format" })
