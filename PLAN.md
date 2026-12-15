@@ -327,3 +327,16 @@
 | `<leader>dv` | touggles the diff view           |
 | `<leader>dh` | shows the current file's history |
 | `<leader>dH` | Shows the repo history           |
+
+### 6.4 lazygit
+
+-`;g` opens lazygit in a float through snacks.nvim, with the theme synced and the active border in the WarningMsg color.
+
+- Pressing `e` on a file closes lazygit and opens the file in the windows if was lanched from, through `$NVIM` and `nvim --server --remote`.
+  - `;g` remembers the current window. `e` quits lazygit, focuses that window with `--remote-send`, then opens the file, so the cursos ends up in the file.
+  - Not a new tab and not a nested Neovim. Outside Neovim it just runs `nvim <file>`.
+  - the edit command is written in fish syntax.
+- Lazygit's own condif lives in `~/.config/lazygit/config.yml`, outside the Neovim config. shancks.nvim loads it together with the synced theme. It Holds:
+  - Diffs render with `delta --dark --paging=never --syntex-theme="Nord"`.
+  - Mouse events are off and auto-fetch is off.
+  - `C` in the files panel commits with commitizen (`git cz`)

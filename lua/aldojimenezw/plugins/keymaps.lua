@@ -199,3 +199,9 @@ map("n", "<leader>dv", function()
 end, { desc = "Toggle diff view" })
 map("n", "<leader>dh", "<cmd>CodeDiff history %<CR>", { desc = "File history" })
 map("n", "<leader>dH", "<cmd>CodeDiff history<CR>", { desc = "Repo history" })
+
+-- Lazygit: remember the window so lazygit's `e` opens the file there (~/.config/lazygit/config.yml).
+map("n", ";g", function()
+	vim.g.lazygit_origin_win = vim.api.nvim_get_current_win()
+	Snacks.lazygit()
+end, { desc = "Lazygit" })
