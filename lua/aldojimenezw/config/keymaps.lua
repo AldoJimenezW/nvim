@@ -32,3 +32,11 @@ map("n", "<C-m>", "<C-i>", { desc = "Jump forward" })
 
 -- Buffers
 map("n", "<leader>bd", aldojimenezw.editor.close_hidden_buffers, { desc = "Close hidden buffers" })
+
+-- Paths for agents
+map("n", "<leader>yf", function()
+	aldojimenezw.editor.copy_path()
+end, { desc = "Copy relative path with line" })
+map("n", "<leader>yp", function()
+	aldojimenezw.editor.copy_path(true)
+end, { desc = "Copy absolute path with line" })

@@ -340,3 +340,15 @@
   - Diffs render with `delta --dark --paging=never --syntex-theme="Nord"`.
   - Mouse events are off and auto-fetch is off.
   - `C` in the files panel commits with commitizen (`git cz`)
+
+## Agentic Coding
+
+### 7.1 Copy paths for agents
+
+| Keys         | Action                                                         | Notes                                           |
+| ------------ | -------------------------------------------------------------- | ----------------------------------------------- |
+| `<leader>yf` | Copies the current file's path relative to cwd with `#L<line>` | e.g., `lua/aldojimenezw/config/options.lua#L12` |
+| `<leader>yp` | Copies the absolute path the same way                          |                                                 |
+
+- Both show the copied text in a notification.
+  - Pasing the path into a agent's prompt pionts it at the exact line.
