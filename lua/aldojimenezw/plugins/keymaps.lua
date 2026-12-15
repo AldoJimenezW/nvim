@@ -169,3 +169,21 @@ end, { desc = "Stage / unstage buffer" })
 map("n", "<leader>gh", function()
 	require("gitsigns").stage_hunk()
 end, { desc = "Stage / unstage hunk" })
+
+-- Diff overlay
+map("n", "<leader>gd", function()
+	MiniDiff.toggle_overlay()
+end, { desc = "Toggle diff overlay" })
+map("n", "]c", function()
+	-- Keep the built-in ]c in diff mode.
+	if vim.wo.diff then
+		return vim.cmd.normal({ vim.v.count1 .. "]c", bang = true })
+	end
+	MiniDiff.goto_hunk("next", { n_times = vim.v.count1 })
+end, { desc = "Next hunk" })
+map("n", "[c", function()
+	if vim.wo.diff then
+		return vim.cmd.normal({ vim.v.count1 .. "[c", bang = true })
+	end
+	MiniDiff.goto_hunk("prev", { n_times = vim.v.count1 })
+end, { desc = "Previous hunk" })

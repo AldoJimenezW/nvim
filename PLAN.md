@@ -304,3 +304,13 @@
 | `<leader>go` | Opens the file as of the commit that last touched the line, in a new tab |
 | `<leader>gs` | Stages the buffer, or unstages it if nothing is left to stage            |
 | `<leader>gh` | Stages or unstages the hunk                                              |
+
+### 6.2 Diff overlay
+
+- mini.diff from (craftzdog/mini.diff, branch `feat/grouping`).
+  - the fork groups changes into whole humks, the way `git diff` shows them.
+
+| Keys         | Action               |
+| ------------ | -------------------- |
+| `<leader>gd` | touggles the overlay |
+| `]c`/ `[c`   | jump between hunks   |
