@@ -258,3 +258,7 @@
 - Ghost text is **off**.
   - Copilot already shows inine suggestions, and two ghost text would clash.
 - In the command line, the menu opens by itself for `:` comands only with nothing preselected.
+
+### 5.5 Pairs 
+
+- mini.pairs with defaults, in insert and command mode.
