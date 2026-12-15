@@ -187,3 +187,15 @@ map("n", "[c", function()
 	end
 	MiniDiff.goto_hunk("prev", { n_times = vim.v.count1 })
 end, { desc = "Previous hunk" })
+
+-- Diff view (codediff)
+map("n", "<leader>dv", function()
+	-- In a codediff tab, close it the way its own `q` does; otherwise open it.
+	if require("codediff").get_session() then
+		require("codediff.ui.lifecycle").close()
+	else
+		vim.cmd("CodeDiff")
+	end
+end, { desc = "Toggle diff view" })
+map("n", "<leader>dh", "<cmd>CodeDiff history %<CR>", { desc = "File history" })
+map("n", "<leader>dH", "<cmd>CodeDiff history<CR>", { desc = "Repo history" })

@@ -314,3 +314,16 @@
 | ------------ | -------------------- |
 | `<leader>gd` | touggles the overlay |
 | `]c`/ `[c`   | jump between hunks   |
+
+### 6.3 Diff view
+
+- codediff.nvim for side-by-side diffs and history
+  - I use codediff when my agent makes a lot of changes in the codebase
+- explorer: **tree** view, **50** columns wide, opens file as the cursor moves, shows +/- line stats.
+- compact mode: only changes plus **8** context lines, with folds synced across panes.
+
+| Keys         | Action                           |
+| ------------ | -------------------------------- |
+| `<leader>dv` | touggles the diff view           |
+| `<leader>dh` | shows the current file's history |
+| `<leader>dH` | Shows the repo history           |

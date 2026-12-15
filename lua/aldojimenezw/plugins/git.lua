@@ -21,3 +21,18 @@ require("mini.diff").setup({
 		goto_last = "",
 	},
 })
+
+-- Side-by-side diffs and history (:CodeDiff, :CodeDiff history).
+require("codediff").setup({
+	explorer = {
+		view_mode = "tree",
+		width = 50,
+		auto_open_on_cursor = true,
+		line_stats = { enabled = true },
+	},
+	diff = {
+		-- Compact mode (toggle with gc): only changes plus 8 context lines.
+		compact_context_lines = 8,
+		compact_sync_folds = true,
+	},
+})
