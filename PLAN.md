@@ -262,3 +262,11 @@
 ### 5.5 Pairs 
 
 - mini.pairs with defaults, in insert and command mode.
+
+### 5.6 Formatting 
+
+- conform.vim formats on save with a **1000ms** timeout, falling back to the LSP.
+- Web files (js, ts, jsx, tsx, json, css, scss, less, html, markdown, mdx, yaml): oxfmt, then prettierd, then prettier, using the first avaliable.
+  - oxfmt runs only when the project has an oxfmt config, like `.oxfmtrc.json` or a Vite+ `vite.config.ts`, so projects using prittier keep their own formatter.
+- lua: stylua. sh: shfmt. fish: fish_indent.
+- `:ToggleFormatter` turns format-on-save off or back on for the current buffer, with a notification. the command lives in `config/commands.lua`
