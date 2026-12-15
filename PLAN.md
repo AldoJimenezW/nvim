@@ -352,3 +352,10 @@
 
 - Both show the copied text in a notification.
   - Pasing the path into a agent's prompt pionts it at the exact line.
+
+### 7.2 Helper keymaps
+
+| Keys                  | Action                                                                                        | Notes                                                                                                    |
+| --------------------- | --------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| `<leader>cc` (visual) | Copies the selection as a Markdown code block with `filename="..."` and `line=...` attributes | The same format Inkdrop uses for code-block attrubutes. short language names (`tsx`, `jsx`, `ts`, `js`). |
+| `<leader>j`           | opens the project's `package.json` in a centered **80%** float.                               |                                                                                                          |

@@ -40,3 +40,11 @@ end, { desc = "Copy relative path with line" })
 map("n", "<leader>yp", function()
 	aldojimenezw.editor.copy_path(true)
 end, { desc = "Copy absolute path with line" })
+
+-- Helpers
+map("x", "<leader>cc", function()
+	aldojimenezw.editor.copy_code_block()
+end, { desc = "Copy selection as code block" })
+map("n", "<leader>j", function()
+	aldojimenezw.editor.open_package_json()
+end, { desc = "Open package.json" })

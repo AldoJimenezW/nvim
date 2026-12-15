@@ -37,4 +37,51 @@ function M.copy_path(absolute)
 	vim.notify("Copied " .. text)
 end
 
+local short_lang = {
+	typescriptreact = "tsx",
+	javascriptreact = "jsx",
+	typescript = "ts",
+	javascript = "js",
+}
+
+--- Copy the Visual selection as a Markdown code block with Inkdrop-style
+--- `filename="..."` and `line=...` attributes.
+function M.copy_code_block()
+	local mode = vim.fn.mode()
+	local vpos, cpos = vim.fn.getpos("v"), vim.fn.getpos(".")
+	local lines = vim.fn.getregion(vpos, cpos, { type = mode })
+	local start_line = math.min(vpos[2], cpos[2])
+	vim.api.nvim_feedkeys(vim.keycode("<Esc>"), "n", false)
+
+	local name = vim.api.nvim_buf_get_name(0)
+	local file = name ~= "" and (vim.fs.relpath(vim.fn.getcwd(), name) or vim.fn.fnamemodify(name, ":~")) or "[No Name]"
+	local lang = short_lang[vim.bo.filetype] or vim.bo.filetype
+	local text = ('```%s filename="%s" line=%d\n%s\n```'):format(lang, file, start_line, table.concat(lines, "\n"))
+	vim.fn.setreg("+", text)
+	vim.notify(("Copied %d line%s from %s#L%d"):format(#lines, #lines == 1 and "" or "s", file, start_line))
+end
+
+--- Open the project's package.json (nearest one upward) in a centered 80% float.
+function M.open_package_json()
+	local start = vim.api.nvim_buf_get_name(0)
+	start = start ~= "" and vim.fs.dirname(start) or vim.fn.getcwd()
+	local path = vim.fs.find("package.json", { path = start, upward = true })[1]
+	if not path then
+		return vim.notify("No package.json found", vim.log.levels.WARN)
+	end
+	local buf = vim.fn.bufadd(path)
+	vim.bo[buf].buflisted = true
+	local width = math.floor(vim.o.columns * 0.8)
+	local height = math.floor(vim.o.lines * 0.8)
+	vim.api.nvim_open_win(buf, true, {
+		relative = "editor",
+		width = width,
+		height = height,
+		col = math.floor((vim.o.columns - width) / 2),
+		row = math.floor((vim.o.lines - height) / 2),
+		title = " " .. vim.fn.fnamemodify(path, ":~:.") .. " ",
+		title_pos = "center",
+	})
+end
+
 return M
